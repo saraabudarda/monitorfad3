@@ -3,7 +3,7 @@ import {
   ArrowDownUp, Clock, Link2,
   Building2, CalendarRange, Users, GraduationCap, Timer, KeyRound,
   ShieldCheck, LayoutDashboard, BarChart3, ListFilter, Table, AlertTriangle,
-  Calculator, Bot, Mail, CalendarClock,
+  Calculator, Bot, Mail, CalendarClock, Sparkles,
   UserCog, UserCheck, Shield,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -230,6 +230,15 @@ export const nodes: WorkflowNode[] = [
     description: 'Triggers every Monday automatically',
     icon: CalendarClock,
     explanation: 'A scheduled automation that fires every Monday morning. It orchestrates the full AI email pipeline: calculate delays → generate messages → send emails. Fully autonomous once configured — zero manual intervention.',
+  },
+  {
+    id: 'ai-5', layer: 'agent',
+    name: 'Course recommender',
+    description: 'Suggests best courses to company & employees',
+    icon: Sparkles,
+    explanation: 'A future AI agent that analyzes employee skill gaps, training history, and company objectives to recommend the most relevant courses. It will use collaborative filtering and content-based matching to suggest optimal learning paths — helping companies maximize their training budget and employees focus on high-impact courses.',
+    badge: 'Coming soon',
+    badgeColor: '#a78bfa',
   },
 
   // LAYER 6 — END USERS

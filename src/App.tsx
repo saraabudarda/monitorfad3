@@ -9,6 +9,7 @@ function App() {
   const [activeEdgeIds, setActiveEdgeIds] = useState<string[]>([]);
   const [selectedNode, setSelectedNode] = useState<WorkflowNode | null>(null);
   const [isSimulating, setIsSimulating] = useState(false);
+  const [currentStep, setCurrentStep] = useState(0);
   const timerRef = useRef<number | null>(null);
 
   const stopSimulation = useCallback(() => {
@@ -25,6 +26,7 @@ function App() {
     setActiveNodeIds([]);
     setActiveEdgeIds([]);
     setSelectedNode(null);
+    setCurrentStep(0);
 
     let step = 0;
     timerRef.current = window.setInterval(() => {
@@ -36,7 +38,8 @@ function App() {
       setActiveNodeIds((prev) => [...new Set([...prev, ...s.nodes])]);
       setActiveEdgeIds((prev) => [...new Set([...prev, ...s.edges])]);
       step++;
-    }, 1500);
+      setCurrentStep(step);
+    }, 1800);
   };
 
   const handleReset = () => {
@@ -44,23 +47,31 @@ function App() {
     setActiveNodeIds([]);
     setActiveEdgeIds([]);
     setSelectedNode(null);
+    setCurrentStep(0);
   };
 
   useEffect(() => () => stopSimulation(), [stopSimulation]);
 
   return (
-    <div className="min-h-screen p-6 lg:p-10">
-      <div className="max-w-7xl mx-auto">
+    <div className="relative min-h-screen p-4 sm:p-6 lg:p-8">
+      <div className="max-w-6xl mx-auto flex flex-col gap-4">
         <SimulationControls
           onSimulate={handleSimulate}
           onReset={handleReset}
           isSimulating={isSimulating}
+          currentStep={currentStep}
+          totalSteps={simulationSteps.length}
         />
         <WorkflowCanvas
           activeNodeIds={activeNodeIds}
           activeEdgeIds={activeEdgeIds}
           onNodeClick={(node) => setSelectedNode(node)}
         />
+
+        {/* Footer */}
+        <footer className="text-center py-6 text-gray-700 text-[11px] tracking-wider">
+          TIMEVISION AI · SYSTEM ARCHITECTURE DEMO
+        </footer>
       </div>
       <Sidebar node={selectedNode} onClose={() => setSelectedNode(null)} />
     </div>

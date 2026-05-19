@@ -47,7 +47,7 @@
 
   body {
     font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background-color: #030712;
+    background-color: #0a0e1a;
     color: #f3f4f6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -55,35 +55,76 @@
   }
 }
 
-/* Subtle noise texture on body */
+/* Subtle ambient background */
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse at 50% 0%, rgba(14, 116, 144, 0.08) 0%, transparent 60%),
-              radial-gradient(ellipse at 80% 100%, rgba(244, 63, 94, 0.05) 0%, transparent 50%);
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(6, 182, 212, 0.06) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 30%, rgba(245, 158, 11, 0.04) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(244, 63, 94, 0.04) 0%, transparent 40%);
 }
 
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: #374151;
-  border-radius: 3px;
-}
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #374151; border-radius: 3px; }
 
-/* Dashed flow animation for SVG arrows */
+/* ─── Animations ────────────────────────────────────────────────────── */
+
 @keyframes dash-flow {
-  to { stroke-dashoffset: -14; }
+  to { stroke-dashoffset: -20; }
 }
 
-/* Pulse glow for flow labels */
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.6; }
+@keyframes pulse-soft {
+  0%, 100% { opacity: 0.5; }
   50% { opacity: 1; }
+}
+
+@keyframes float-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Flow connector arrow animation */
+.flow-connector {
+  animation: float-down 2.5s ease-in-out infinite;
+}
+
+.flow-label {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+/* Shimmer effect for "Coming soon" badges */
+.badge-shimmer {
+  background-size: 200% auto;
+  background-image: linear-gradient(
+    90deg,
+    rgba(167, 139, 250, 0.15) 0%,
+    rgba(167, 139, 250, 0.35) 50%,
+    rgba(167, 139, 250, 0.15) 100%
+  );
+  animation: shimmer 3s linear infinite;
+}
+
+/* Layer section hover */
+.layer-section {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.layer-section:hover {
+  box-shadow: inset 0 0 30px rgba(255, 255, 255, 0.015);
+}
+
+/* Active layer glow */
+.layer-active {
+  box-shadow: inset 0 0 40px rgba(255, 255, 255, 0.03), 0 0 20px rgba(255, 255, 255, 0.03);
 }
